@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.cache/
+# The checkout of Horizons the reference is made from
+horizons
+# Written by tools/generate.mjs
+src/content/docs/reference/

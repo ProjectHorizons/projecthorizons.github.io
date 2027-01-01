@@ -1,0 +1,40 @@
+/* The ticket's and the scene's colours. Light is the day, dark the night. */
+:root {
+    --paper: #f0f3ec;
+    --ink: #17222b;
+    --muted: #4a5c66;
+    --deep: #006da6;
+    --link: #00618f;
+    --chrome: #006da6;
+    --chrome-hover: #005a8a;
+    --stub: #2f62b4;
+    --stub-ink: #fff;
+    --logo: #548be3;
+    --pale: #a1bae3;
+    --bar: #fbc370;
+    --bar-2: #f9d076;
+    --code: #08283e;
+    --field: #dfe6de;
+    --sea: #4492f9;
+    --sea-deep: #0a559c;
+    --slab: 'Zilla Slab', Georgia, serif;
+    --body: 'Nunito Variable', system-ui, sans-serif;
+    --mono: 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --stripes: repeating-linear-gradient(115deg, var(--bar) 0 20px, var(--bar-2) 20px 40px);
+    --dashes: radial-gradient(circle at 1.5px 1.5px, var(--bar) 1.5px, transparent 1.6px) 0 0 / 17px 3px repeat-x,
+        linear-gradient(90deg, var(--bar) 9px, transparent 0) 0 0 / 17px 3px repeat-x;
+}
+
+:root[data-theme='dark'] {
+    --paper: #161c40;
+    --ink: #eef0f7;
+    --muted: #bcc6cf;
+    --deep: #ffdd8a;
+    --link: #ffdd8a;
+    --chrome: #1f3272;
+    --chrome-hover: #2c438c;
+    --code: #0d1230;
+    --field: #262e5c;
+    --sea: #17305f;
+    --sea-deep: #20477f;
+}

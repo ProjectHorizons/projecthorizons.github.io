@@ -1,0 +1,7 @@
+---
+// Starlight's, with the names of the game's classes and tables below the guides in the search
+const { id, entry } = Astro.locals.starlightRoute;
+const weight = /^reference\/(classes|tables)\//.test(id) ? '0.3' : undefined;
+---
+
+<h1 id="_top" class="page-title" data-pagefind-weight={weight}>{entry.data.title}</h1>
