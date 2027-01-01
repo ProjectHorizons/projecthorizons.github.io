@@ -1,0 +1,39 @@
+---
+title: Local play
+description: Visit islands on your network, or through a virtual one.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Up to 8 players can visit each other without an account. It works between computers, and with a Switch that runs [ldn_mitm](https://github.com/spacemeowx2/ldn_mitm).
+
+## On the same network
+
+<Steps>
+
+1. Everyone turns on **Local play over the network** in **Online**.
+
+2. The host talks to Orville and opens the gate for local play.
+
+3. The others ask Orville to fly by local play, and choose the island.
+
+</Steps>
+
+## Over the internet
+
+Put everyone in a virtual network such as ZeroTier or Tailscale, then follow the same steps.
+
+On Tailscale, visitors also type the host's address into **Friend's address**. It is the one the Tailscale app shows.
+
+## Through an Eden room
+
+You can play with people on Eden too. In **Online**, under **Eden room**, type the room's address and port, a nickname, and the password if it has one. Then talk to Orville.
+
+You can join a room but not host one.
+
+## If the island isn't listed
+
+- Check that everyone has game version 3.0.3.
+- Allow Project Horizons in your firewall. It uses port 11452, UDP and TCP.
+- On Windows, a virtual network can count as public, so allow it on public networks as well.
+- If you typed a friend's address, press **Test this address**.

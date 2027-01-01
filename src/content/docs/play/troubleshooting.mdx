@@ -1,0 +1,43 @@
+---
+title: Troubleshooting
+description: Fixes for common problems, and how to report the others.
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+## The game's version is refused
+
+Choose the 3.0.3 update's file together with the game's. If you use an extracted ExeFS and RomFS, install the update in your emulator and extract them again.
+
+## The antivirus removed a file
+
+Check that the SHA-256 of the package you downloaded is the one on its [release page](https://github.com/ProjectHorizons/Horizons/releases). If it is, restore the file in your antivirus. If it isn't, delete the package and download it again.
+
+## It stutters at first
+
+<Tabs syncKey="device">
+  <TabItem label="Computer">The launcher compiles the shaders when you press **Play**. Let it finish instead of choosing **Play now**. If it doesn't start, turn on **Build the shader cache before playing** in the launcher.</TabItem>
+  <TabItem label="Android">The game compiles each shader the first time it needs it, so it gets smoother as you play.</TabItem>
+</Tabs>
+
+## It runs slowly
+
+Choose a lower quality preset or frame rate in **Video**. On Android, start with **Low** at 30 fps.
+
+## A mod broke the game
+
+Turn your mods off in the launcher, then on again one at a time.
+
+## Report a problem
+
+<Steps>
+
+1. Press **Report a problem** on the launcher's Home. On Android it is in the settings.
+
+2. Attach the file it makes to a [new issue](https://github.com/ProjectHorizons/Horizons/issues/new), and say what you were doing.
+
+</Steps>
+
+The file has logs and your settings, and nothing of the game.
+
+You can also ask on [Discord](https://discord.gg/BfkxwynZBM).

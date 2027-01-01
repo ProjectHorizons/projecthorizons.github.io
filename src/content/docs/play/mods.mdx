@@ -1,0 +1,40 @@
+---
+title: Mods and languages
+description: Add mods, choose which one wins and change the game's language.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Add a mod
+
+<Steps>
+
+1. Open **Mods** in the launcher.
+
+2. Press **Import mod** for a `.zip`, or **Import folder**.
+
+3. If it is a Luau mod, turn it on. The others are on already.
+
+4. Start the game.
+
+</Steps>
+
+Three kinds work:
+
+- RomFS mods replace the game's files. ExeFS patches are ignored.
+- [NookKit](https://github.com/acnhmodding/nookkit) mods change parts of a file.
+- Luau mods run a script. You can [write your own](/luau/first-mod/).
+
+:::caution
+A Luau mod can change your saves, open your files and use the internet. Turn it on only if you trust who made it.
+:::
+
+[acnhmodding](https://github.com/acnhmodding/luau-mods) has Luau mods to start with.
+
+## When two mods change the same file
+
+The one higher in the list wins. Open a mod that is turned on to find **Move up** and **Move down**.
+
+## Languages
+
+Choose the game's language in **Game**. There are the game's own 14, and a Brazilian Portuguese fan translation by Paulo.

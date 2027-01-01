@@ -1,0 +1,40 @@
+---
+title: Android
+description: Install the app, prepare the game and set up the touch controls.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+You need Android 10 or newer. Phones with Adreno 6xx or 7xx graphics (most Snapdragons before the 8 Elite) work best, because the app includes a graphics driver made for them. Other phones use their own driver, and results vary.
+
+## Install
+
+<Steps>
+
+1. Download the `.apk` from the [latest release](https://github.com/ProjectHorizons/Horizons/releases/latest) and open it.
+
+2. Copy [your game's files](/play/install/#get-the-games-files) to the device.
+
+3. Open the app and choose the files. Allow access to all files when Android asks.
+
+4. Press **Prepare**.
+
+</Steps>
+
+You can leave the app while it prepares the game, but keep the device charging.
+
+## Prepare on a computer instead
+
+A computer is much faster. In its launcher, turn on **Also for Android** under **Options** before you press **Prepare**. Then copy the finished folder to the device and choose **Folder prepared before** in the app.
+
+## Touch controls
+
+In the game, tap the gear at the top and open **Controls** to change the size and opacity of the buttons. Press **Edit** to move them. A controller works too.
+
+## Updates
+
+Install the new `.apk` over the old one. Your island and settings stay.
+
+:::caution[Coming from 1.2.0 or older]
+Android won't install the new app over these versions, so uninstall the old one first. That deletes everything in `Android/data/io.github.projecthorizons`. If your game folder is in there, copy it somewhere else before you uninstall.
+:::
