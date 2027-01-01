@@ -1,0 +1,592 @@
+@import './tokens.css';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+:root {
+    --nav: 3.55rem;
+    --edge: max(clamp(1.25rem, 5vw, 5rem), (100% - 72rem) / 2);
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 1.125rem/1.6 var(--body);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--slab);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--deep);
+    outline-offset: 3px;
+}
+
+footer :focus-visible {
+    outline-color: var(--bar);
+}
+
+.more {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-weight: 800;
+    color: var(--link);
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+}
+
+.more:hover {
+    text-decoration-color: var(--bar);
+}
+
+/* ---- the sky ---- */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: max(100svh, 44rem);
+    padding: var(--nav) var(--edge) 0;
+    overflow: hidden;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #5f9bff;
+}
+
+[data-theme='dark'] .scene {
+    background: #151745;
+}
+
+.scene :is(img, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 100%;
+}
+
+.scene video {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.scene canvas {
+    opacity: 0;
+}
+
+.scene canvas.on {
+    opacity: 1;
+    transition: opacity 0.6s;
+}
+
+[data-theme='light'] .night,
+[data-theme='dark'] .day {
+    display: none;
+}
+
+/* The water goes on into the next section */
+.scene::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 5%;
+    background: linear-gradient(transparent, var(--sea));
+}
+
+/* Over the sky, and outside of what is the page's own content */
+header {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    padding-inline: var(--edge);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    width: fit-content;
+    padding: 0.35rem 0.75rem 0.45rem;
+    background: var(--paper);
+    border-radius: 0 0 20px 20px;
+}
+
+nav :is(a, button) {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: inherit;
+    font: 800 1.0625rem/1.5 var(--body);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav [hidden] {
+    display: none;
+}
+
+nav :is(a, button):hover {
+    background: var(--stripes);
+    color: #17222b;
+}
+
+/* ---- the ticket ---- */
+
+.ticket {
+    --notch: 2.6rem;
+    display: grid;
+    grid-template-columns: 1fr 19rem;
+    margin-top: clamp(1.75rem, 3.2svh, 5rem);
+    border-radius: 20px;
+    overflow: hidden;
+    transform: rotate(-1.6deg);
+    mask:
+        radial-gradient(circle var(--notch) at 0 50%, transparent 97%, #000) intersect,
+        radial-gradient(circle var(--notch) at 100% 50%, transparent 97%, #000);
+    color: #17222b;
+}
+
+.ticket .body {
+    padding: 1.4rem 3rem 1.4rem 5rem;
+    background: #f0f3ec;
+}
+
+.bars {
+    height: 28px;
+    background:
+        linear-gradient(var(--logo) 0 0) 0 0 / 100% 9px no-repeat,
+        linear-gradient(var(--pale) 0 0) 50% 100% / calc(100% - 52px) 9px no-repeat;
+}
+
+.bars.turned {
+    transform: scaleY(-1);
+}
+
+.ticket h1 img {
+    width: min(23rem, 100%);
+    height: auto;
+    margin: 1.1rem 0 0.8rem;
+}
+
+.ticket p {
+    max-width: 34em;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block: 1.5rem 1.75rem;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    position: absolute;
+    clip-path: inset(50%);
+}
+
+fieldset label {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 10px;
+    background: #dfe6e4;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+fieldset label:hover {
+    background: #cfdad9;
+}
+
+fieldset input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+fieldset label:has(:checked) {
+    background: var(--stub);
+    color: #fff;
+}
+
+fieldset label:has(:focus-visible) {
+    outline: 3px solid #17222b;
+    outline-offset: 2px;
+}
+
+.ticket [data-system] {
+    display: flex;
+}
+
+/* A browser without :has shows them all */
+@supports selector(:has(*)) {
+    .ticket [data-system] {
+        display: none;
+    }
+}
+
+.ticket:has([value='windows']:checked) [data-system='windows'],
+.ticket:has([value='macos']:checked) [data-system='macos'],
+.ticket:has([value='linux']:checked) [data-system='linux'],
+.ticket:has([value='android']:checked) [data-system='android'] {
+    display: flex;
+}
+
+.stub {
+    flex-direction: column;
+    padding: 2rem 3.5rem 2rem 2rem;
+    border-left: 4px dotted #f0f3ec;
+    background: var(--stub);
+    color: var(--stub-ink);
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.stub b {
+    margin-bottom: 0.5rem;
+    font: 700 2.5rem/1 var(--slab);
+}
+
+.stub:hover b,
+.stub:focus-visible b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+}
+
+.stub:focus-visible {
+    outline-offset: -8px;
+    outline-color: var(--stub-ink);
+}
+
+.stub img {
+    width: 11.5rem;
+    height: auto;
+    margin-top: auto;
+}
+
+@media (forced-colors: active) {
+    fieldset label:has(:checked) {
+        outline: 2px solid Highlight;
+    }
+}
+
+/* ---- the sea ---- */
+
+.sea {
+    padding: 6rem var(--edge) 11rem;
+    background: linear-gradient(var(--sea), var(--sea-deep) 9rem);
+    color: #fff;
+    position: relative;
+}
+
+/* The shores */
+.sea::after,
+footer::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 4.5rem;
+    background: var(--paper);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M0 40C180 6 330 4 520 26S860 66 1060 46 1330 8 1440 20V72H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+.sea h2 {
+    margin-top: 3rem;
+}
+
+table {
+    width: 100%;
+    margin-top: 2.5rem;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+table td {
+    padding: 0.95rem 1.5rem 0.95rem 0;
+    vertical-align: baseline;
+}
+
+thead th {
+    font: 700 1.5rem/1.2 var(--slab);
+}
+
+tbody tr {
+    background: radial-gradient(circle at 1.5px 1.5px, #ffffff80 1.5px, transparent 1.6px) 0 0 / 17px 3px repeat-x;
+}
+
+tbody th {
+    width: 24%;
+    font-weight: 800;
+}
+
+tbody td:nth-child(2) {
+    width: 31%;
+}
+
+tbody td:last-child {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* ---- the island ---- */
+
+.setup {
+    padding: 4rem var(--edge) 3rem;
+}
+
+.setup ol {
+    display: grid;
+    grid-template-columns: 1.25fr 1.25fr 1fr;
+    gap: 3rem;
+    margin: 3rem 0 2.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.setup li {
+    counter-increment: step;
+}
+
+.setup h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    background: var(--dashes);
+    background-position: 0 100%;
+    font-size: 1.75rem;
+}
+
+.setup h3::before {
+    content: counter(step);
+    color: var(--deep);
+    font-size: 3.5rem;
+    line-height: 0.8;
+}
+
+.mods {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1rem 4.5rem;
+    padding: 5rem var(--edge) 4rem;
+}
+
+.mods .words p {
+    max-width: 34em;
+    margin-top: 1.25rem;
+}
+
+.mods .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+}
+
+.mods .code {
+    grid-row: span 2;
+    min-width: 0;
+    font-size: 1rem;
+}
+
+.mods .launcher {
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+    margin-top: 2rem;
+    border-radius: 14px;
+}
+
+footer::before {
+    inset: -1px 0 auto;
+    transform: scaleY(-1);
+}
+
+footer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    padding: 8rem var(--edge) 3.5rem;
+    background: var(--sea-deep);
+    color: #fff;
+    font-size: 1rem;
+}
+
+footer p:first-child {
+    max-width: 42em;
+}
+
+footer a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    margin-right: 1.25rem;
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+}
+
+@media (max-width: 60rem) {
+    .mods,
+    .setup ol {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .mods .code {
+        grid-row: auto;
+        margin-inline: 0;
+    }
+}
+
+@media (max-width: 50rem) {
+    .hero {
+        min-height: 0;
+        padding-bottom: 54vw;
+    }
+
+    .scene img {
+        inset: auto 0 0;
+        height: 92vw;
+        object-position: 8% 100%;
+        mask: linear-gradient(transparent, #000 35%);
+    }
+
+    nav .elsewhere {
+        display: none;
+    }
+
+    nav {
+        margin-inline: auto;
+        justify-content: center;
+        padding-inline: 0.5rem;
+    }
+
+    nav :is(a, button) {
+        padding-inline: 0.5rem;
+    }
+
+    .ticket {
+        grid-template-columns: 1fr;
+        margin-top: 1.5rem;
+        transform: none;
+        mask: none;
+    }
+
+    .ticket .body {
+        padding: 1.5rem;
+    }
+
+    .ticket p {
+        font-size: 1.125rem;
+    }
+
+    .stub {
+        position: relative;
+        padding: 1.5rem;
+        border-top: 4px dotted #f0f3ec;
+        border-left: 0;
+    }
+
+    .stub img {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        width: 7.5rem;
+    }
+
+    .sea {
+        padding-top: 1rem;
+        padding-bottom: 8rem;
+    }
+
+    table,
+    tbody,
+    tr,
+    tbody :is(th, td) {
+        display: block;
+        width: auto;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        padding-block: 1rem;
+    }
+
+    tbody :is(th, td),
+    tbody td:nth-child(2) {
+        width: auto;
+        padding: 0;
+    }
+
+    tbody td::before {
+        content: attr(data-on) ': ';
+        font-size: 1rem;
+        font-weight: 500;
+    }
+}
+
+@media (max-width: 23rem) {
+    nav {
+        flex-wrap: nowrap;
+        gap: 0;
+    }
+
+    nav :is(a, button) {
+        padding-inline: 0.35rem;
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    .stub img {
+        display: none;
+    }
+}
+
+.expressive-code code span {
+    font-style: normal !important;
+}

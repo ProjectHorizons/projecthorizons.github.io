@@ -1,0 +1,217 @@
+---
+import '@fontsource-variable/nunito';
+import '@fontsource/zilla-slab/700.css';
+import '../styles/landing.css';
+import { Code } from 'astro-expressive-code/components';
+import { Image, Picture } from 'astro:assets';
+import { REPO } from '../../base.mjs';
+import day from '../assets/day.jpg';
+import mods from '../assets/launcher-mods.png';
+import night from '../assets/night.jpg';
+import { systems } from '../release';
+
+const discord = 'https://discord.gg/BfkxwynZBM';
+const title = 'Project Horizons';
+const description = 'Animal Crossing: New Horizons as a native program for your computer or phone, built from your own copy of the game.';
+
+const compared = [
+    ['Frames a second', '30', '30, 60, 90 or 120'],
+    ['Resolution', '1080p docked, 720p handheld', '360p to 2160p, or the size of your window'],
+    ['Screen shape', '16:9', '4:3 to 32:9'],
+    ['Islands', 'One per console', 'As many as you like, imported or new'],
+    ['Mods', 'Not supported', 'Replaced files, NookKit patches and Luau scripts'],
+    ['Online', "Nintendo's servers", 'Rustendo, a network run by fans'],
+];
+
+const sample = `-- Shows where each villager is on the map
+local acnh = require("@acnh")
+local ui = require("@acnh/ui")
+
+local npcs = acnh.watch("NpcActor")
+
+ui.onMap(function(corner)
+    local marks = {}
+    for _, npc in npcs() do
+        table.insert(marks, {
+            position = npc.body.position,
+            color = { 58, 123, 213 },
+        })
+    end
+    return marks
+end)`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+        <meta property="og:image:alt" content="The Project Horizons ticket over an island beach" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href={Astro.url} />
+        <link rel="icon" href="/icon.png" />
+        <script is:inline>
+            // Before anything shows, as the docs do it and with the same choice
+            const chosen = localStorage.getItem('starlight-theme');
+            document.documentElement.dataset.theme =
+                chosen || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        </script>
+    </head>
+    <body>
+        <header>
+            <nav aria-label="Main">
+                <a href="/play/install/">Install</a>
+                <a href="/play/mods/">Mods</a>
+                <a href="/luau/first-mod/">Luau docs</a>
+                <a class="elsewhere" href={discord}>Discord</a>
+                <a class="elsewhere" href={REPO}>GitHub</a>
+                <button type="button" id="theme" hidden></button>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <div class="scene" aria-hidden="true">
+                    <Picture class="day" src={day} formats={['avif', 'webp']} widths={[1280, 1920, 2880]} sizes="(max-width: 50rem) 164vw, max(100vw, 178vh)" alt="" loading="lazy" />
+                    <Picture class="night" src={night} formats={['avif', 'webp']} widths={[1280, 1920, 2880]} sizes="(max-width: 50rem) 164vw, max(100vw, 178vh)" alt="" loading="lazy" />
+                    <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"></video>
+                    <canvas width="1920" height="1080"></canvas>
+                </div>
+
+                <div class="ticket">
+                    <div class="body">
+                        <div class="bars" aria-hidden="true"></div>
+                        <h1><img src="/logo.svg#svgView(viewBox(56,54,266,81))" width="266" height="81" alt={title} /></h1>
+                        <p>{description}</p>
+                        <fieldset>
+                            <legend>Your system</legend>
+                            {systems.map(({ id, name }, i) => (
+                                <label><input type="radio" name="system" value={id} checked={i === 0} />{name}</label>
+                            ))}
+                        </fieldset>
+                        <div class="bars turned" aria-hidden="true"></div>
+                    </div>
+                    {systems.map(({ id, name, url, about }) => (
+                        <a class="stub" data-system={id} href={url}>
+                            <b>Download</b>
+                            <span>for {name}</span>
+                            {about && <span>{about}</span>}
+                            <img src="/plane.svg" width="82" height="68" alt="" />
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <section class="sea">
+                <h2>What changes from the Switch</h2>
+                <table>
+                    <thead>
+                        <tr><td></td><th scope="col">On the Switch</th><th scope="col">Here</th></tr>
+                    </thead>
+                    <tbody>
+                        {compared.map(([what, there, here]) => (
+                            <tr><th scope="row">{what}</th><td data-on="On the Switch">{there}</td><td data-on="Here">{here}</td></tr>
+                        ))}
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="setup">
+                <h2>Three steps to your island</h2>
+                <ol>
+                    <li>
+                        <h3>Choose your game</h3>
+                        <p>Your own copy with update 3.0.3, as NSP, XCI, NX or NUP files. An extracted ExeFS and RomFS works too.</p>
+                    </li>
+                    <li>
+                        <h3>Prepare it</h3>
+                        <p>The launcher turns the game's code into a program for your system.</p>
+                    </li>
+                    <li>
+                        <h3>Press Play</h3>
+                        <p>Bring your save from a console or an emulator, or start a new island.</p>
+                    </li>
+                </ol>
+                <a class="more" href="/play/install/">Read the install guide</a>
+            </section>
+
+            <section class="mods">
+                <div class="words">
+                    <h2>Change the game with Luau</h2>
+                    <p>A mod can give you items, add an app to the NookPhone or open a screen of its own. While you write one, the game can load it again each time you save.</p>
+                    <p>The docs list over 1,500 of the game's classes, every parameter table and every page.</p>
+                    <p class="links">
+                        <a class="more" href="/luau/first-mod/">Write your first mod</a>
+                        <a class="more" href="https://github.com/acnhmodding/luau-mods">Get mods</a>
+                    </p>
+                </div>
+                <div class="code"><Code code={sample} lang="luau" title="main.luau" /></div>
+                <Image class="launcher" src={mods} widths={[800, 1600]} sizes="(max-width: 60rem) 92vw, 46rem" alt="The launcher's Mods page, with six mods and a switch for each" />
+            </section>
+        </main>
+
+        <footer>
+            <p>Project Horizons is free, under the MIT license. It is not affiliated with Nintendo and does not provide the game.</p>
+            <p><a href={discord}>Discord</a> <a href={REPO}>GitHub</a> <a href="/play/credits/">Credits</a> <a href="/play/troubleshooting/">Troubleshooting</a> <a href={`${REPO}/issues`}>Report a problem</a></p>
+        </footer>
+
+        <script>
+            const root = document.documentElement;
+            const canvas = document.querySelector('canvas')!;
+            const button = document.querySelector<HTMLButtonElement>('#theme')!;
+
+            // Browsers put their own buttons (picture in picture) over a video, so it is a pixel large and a canvas shows it
+            const video = document.querySelector('video')!;
+            const draw = () => {
+                canvas.getContext('2d')!.drawImage(video, 0, 0, canvas.width, canvas.height);
+                canvas.classList.add('on');
+                video.requestVideoFrameCallback(draw);
+            };
+
+            // The stills are enough on a phone
+            const moves = 'requestVideoFrameCallback' in video;
+            const still = matchMedia('(prefers-reduced-motion: reduce), (max-width: 50rem)');
+            const show = () => {
+                const dark = root.dataset.theme === 'dark';
+                button.textContent = dark ? 'Day' : 'Night';
+                canvas.classList.remove('on');
+                if (!moves || still.matches) return video.pause();
+                video.src = `/${dark ? 'night' : 'day'}.mp4`;
+                video.play().catch(() => {});
+            };
+            still.addEventListener('change', show);
+            if (moves) video.requestVideoFrameCallback(draw);
+            let seen = true;
+            const go = () => {
+                if (!moves || still.matches) return;
+                if (seen && !document.hidden) video.play().catch(() => {});
+                else video.pause();
+            };
+            new IntersectionObserver(([scene]) => {
+                seen = scene.isIntersecting;
+                go();
+            }).observe(canvas);
+            document.addEventListener('visibilitychange', go);
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                show();
+                localStorage.setItem('starlight-theme', root.dataset.theme);
+            });
+            show();
+
+            const agent = navigator.userAgent;
+            // An iPhone or iPad says it is a Mac
+            const mac = /Mac/.test(agent) && navigator.maxTouchPoints < 2;
+            const system = /Android/.test(agent) ? 'android' : mac ? 'macos' : /Linux|X11/.test(agent) ? 'linux' : 'windows';
+            document.querySelector<HTMLInputElement>(`input[value=${system}]`)!.checked = true;
+        </script>
+    </body>
+</html>
