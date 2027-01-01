@@ -1,0 +1,123 @@
+---
+title: Your first mod
+description: Make a mod, turn it on and change it while the game runs.
+---
+
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+A Luau mod is a folder with a `main.luau` in it, in the `mods` folder of your game folder. To get there, open **Game** in the launcher and press **Open the game's folder**.
+
+<FileTree>
+
+- `your game folder/`
+  - mods/
+    - my_mod/
+      - **main.luau** the mod
+      - metadata.json its name and version
+      - romfs/ files of the game it replaces, if any
+  - nx_play.log what mods print, and their errors
+
+</FileTree>
+
+## Start from the template
+
+<Steps>
+
+1. On GitHub, press **Use this template** on [luau-mod-template](https://github.com/acnhmodding/luau-mod-template).
+
+2. Clone your copy into `mods`:
+
+   ```sh
+   git clone https://github.com/you/my_mod
+   ```
+
+3. Open it in [Visual Studio Code](https://code.visualstudio.com) and install the extension it recommends, [Luau Language Server](https://github.com/JohnnyMorganz/luau-lsp). It knows the game's classes, so it completes names and marks mistakes as you type.
+
+</Steps>
+
+## Say something in the game
+
+Replace `main.luau` with this:
+
+```lua title="main.luau" {5}
+-- Says how many Bells you have when you close your pockets
+local acnh = require("@acnh")
+local screen = require("@acnh/screen")
+
+acnh.types.PocketMenuSeq.enterDisappear:after(function()
+    local me = acnh.me()
+    if me then
+        screen.toast(`{me.name} has {me:bells()} Bells`)
+    end
+end)
+```
+
+`PocketMenuSeq` runs the pockets. As they close it enters the state `disappear`, and `:after` then calls your function.
+
+Turn the mod on in the launcher's **Mods** page and start the game. Players see the comment at the top of `main.luau` there too.
+
+:::note[Mods load before your save does]
+The top of `main.luau` runs while the game starts. The island, the player and the item tables aren't loaded yet, and an error there turns the mod off. Use them inside a hook or `game.onFrame`.
+:::
+
+## Change it while the game runs
+
+Press <kbd>F1</kbd> in the game, open **Mods** and turn on **Load mods again when their files change**. Now saving a `.luau` file replaces the mod that is running. A message on the screen confirms it, or shows the error.
+
+Your hooks, windows, settings and screens are replaced too. Memory your mod wrote stays as it is, so put it back yourself:
+
+```lua
+game.onUnload(function()
+    -- undo what the mod changed in the game
+end)
+```
+
+Some changes need the game to start again: another `romfs/`, a layout that was already made, or a mod that wasn't on.
+
+## Debug it
+
+`print` writes to the log, `nx_play.log`. Each error is there once, with its file and line.
+
+For a value that changes all the time, draw a window instead:
+
+```lua
+game.onFrame(function()
+    overlay.window("Debug", function()
+        overlay.text(acnh.stage())
+    end)
+end)
+```
+
+[overlay](/reference/overlay/) also has buttons, checkboxes and fields.
+
+## More than one file
+
+`require("./shop")` runs `shop.luau` from the same folder once, and returns its result.
+
+## Name it and share it
+
+The **Mods** page shows what is in `metadata.json`:
+
+```json title="metadata.json"
+{
+  "Name": "Bell counter",
+  "Author": "Your name",
+  "Version": "1.0.0"
+}
+```
+
+It can also have a `Category`, a `Subcategory`, `Tags` and a `ProfileUrl`.
+
+To share the mod, push it to GitHub. Players download it with **Code**, **Download ZIP** and add it with **Import mod**. The ZIP leaves out the files only your editor needs.
+
+## What a mod can reach
+
+A mod can do whatever the game can: write any of its memory and call any of its functions. That is why the launcher imports Luau mods turned off and asks before you turn one on.
+
+These limits are for mistakes and don't make a mod safe:
+
+- A function that runs for more than 2 seconds is stopped.
+- A mod can use 128 MB of its own memory and 128 MB of the game's.
+- It can have 1000 hooks and callbacks.
+
+For whole mods to read, see [luau-mods](https://github.com/acnhmodding/luau-mods).
